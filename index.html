@@ -51,10 +51,6 @@ img,svg{max-width:100%}
 .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--navy-2);color:#fff}
-.btn-teal{background:var(--teal);color:#fff}
-.btn-teal:hover{background:var(--teal-hover);color:#fff}
-.btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
-.btn-outline:hover{background:var(--navy);color:#fff}
 .btn-ghost{border-color:rgba(255,255,255,.72);color:#fff;background:transparent}
 .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--navy)}
 .btn-sm{padding:9px 16px;font-size:15px}
@@ -75,11 +71,10 @@ nav.main a:hover::after{transform:scaleX(1)}
 /* Hero */
 .hero{padding:56px 0 72px;background:radial-gradient(circle at 84% 16%,rgba(10,116,135,.06),transparent 48%)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:start}
-.hero-copy{padding-top:24px}
+.hero-copy{padding-top:36px}
 .accent-rule{width:44px;height:3px;background:var(--teal);border-radius:2px;margin-bottom:20px}
 h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(34px,4.2vw,50px);line-height:1.15;letter-spacing:-.02em;margin:0 0 22px}
-.lede{font-size:20px;line-height:1.58;color:var(--muted);max-width:34em;margin:0 0 30px}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lede{font-size:20px;line-height:1.58;color:var(--muted);max-width:34em;margin:0}
 
 /* Next event card */
 .next-event{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:24px 24px 20px}
@@ -241,10 +236,6 @@ footer li{margin:0 0 9px}
         <div class="accent-rule" aria-hidden="true"></div>
         <h1>For Canberrans who want to do the most good they can</h1>
         <p class="lede">We run dinners and talks for people who use evidence to work out how to help others. Many of us work in policy and the public service. Newcomers are welcome.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-teal" href="#next-event">See the next event</a>
-          <a class="btn btn-outline" href="#subscribe">Get event emails</a>
-        </div>
       </div>
 
       <div class="next-event" id="next-event">
