@@ -5,163 +5,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Effective Altruism Canberra</title>
 <meta name="description" content="A Canberra community for people who want to do the most good they can. Dinners, talks and a free intro course.">
+<meta name="theme-color" content="#12284a">
+<link rel="canonical" href="https://eacbr.au/">
+<meta property="og:site_name" content="Effective Altruism Canberra">
 <meta property="og:title" content="Effective Altruism Canberra">
 <meta property="og:description" content="Dinners, talks and a free intro course for people in Canberra who want to do the most good they can.">
 <meta property="og:url" content="https://eacbr.au/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Merriweather+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Effective Altruism Canberra","url":"https://eacbr.au/","email":"effective.altruism.canberra@gmail.com","description":"A Canberra community for people who want to do the most good they can through dinners, talks and a free intro course.","areaServed":{"@type":"City","name":"Canberra"},"sameAs":["https://luma.com/eacbr"]}
+</script>
 <style>
 :root{
-  --navy:#13294b; --navy-2:#1c3a66;
-  --teal:#0c869b; --teal-dark:#145565;
-  --bg:#f6f3ee; --card:#ffffff; --line:#e3ddd3;
-  --ink:#24303d; --muted:#5d6670;
-  --serif:"Merriweather",Georgia,serif; --sans:"Merriweather Sans",Arial,Helvetica,sans-serif;
-  --wrap:1160px;
+  --navy:#12284a; --navy-2:#1c3b68; --navy-deep:#0d1f3a;
+  --teal:#0a7487; --teal-hover:#085d6c; --teal-soft:#e6f3f5;
+  --bg:#f6f3ee; --card:#ffffff; --line:#e2dcd1; --line-strong:#cbc3b5;
+  --ink:#1e2936; --muted:#4f5b67;
+  --ok:#166534; --ok-bg:#ecfdf3; --err:#a6262f; --err-bg:#fef2f2;
+  --serif:"Merriweather",Georgia,serif;
+  --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --wrap:1140px; --radius:6px; --radius-sm:4px;
+  --shadow-card:0 1px 2px rgba(18,40,74,.05),0 16px 36px rgba(18,40,74,.09);
+  --shadow-hover:0 6px 20px rgba(18,40,74,.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
-a{color:var(--teal-dark)}
-img{max-width:100%}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--teal-hover)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+img,svg{max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:12px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none;z-index:100}
+.skip:focus{left:12px}
+[id]{scroll-margin-top:88px}
 
-/* Header: masthead + centred nav, Australia Institute style */
-.masthead{background:#fff;border-bottom:1px solid var(--line)}
-.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
-.brand-mark{width:44px;height:44px;flex:none}
-.brand-text{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.01em}
-.brand-text small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--teal-dark);letter-spacing:.02em;margin-top:4px}
-.head-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border:2px solid transparent;cursor:pointer;line-height:1.2}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.01em;text-decoration:none;padding:12px 22px;border-radius:var(--radius-sm);border:1.5px solid transparent;cursor:pointer;line-height:1.25;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .btn-navy{background:var(--navy);color:#fff}
-.btn-navy:hover{background:var(--navy-2)}
+.btn-navy:hover{background:var(--navy-2);color:#fff}
 .btn-teal{background:var(--teal);color:#fff}
-.btn-teal:hover{background:var(--teal-dark)}
-.btn-ghost{border-color:#fff;color:#fff;background:transparent}
-.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-teal:hover{background:var(--teal-hover);color:#fff}
 .btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}
 .btn-outline:hover{background:var(--navy);color:#fff}
-nav.main{background:#fff;border-bottom:1px solid var(--line)}
-nav.main ul{list-style:none;margin:0 auto;padding:0 20px;display:flex;justify-content:center;gap:34px;flex-wrap:wrap;max-width:var(--wrap)}
-nav.main a{display:block;padding:15px 0;text-decoration:none;color:var(--navy);font-weight:600;font-size:16px}
+.btn-ghost{border-color:rgba(255,255,255,.72);color:#fff;background:transparent}
+.btn-ghost:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.btn-sm{padding:9px 16px;font-size:15px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);flex:none}
+.brand:hover{color:var(--navy)}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:4px;display:block}
+.brand-text{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.12;letter-spacing:-.015em}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:24px}
+nav.main a{text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;padding:6px 0;position:relative;transition:color .15s ease}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
 nav.main a:hover{color:var(--teal)}
+nav.main a:hover::after{transform:scaleX(1)}
 
 /* Hero */
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);margin:0 0 14px}
-.eyebrow span{color:#b8323a}
-h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(34px,4.6vw,54px);line-height:1.12;letter-spacing:-.015em;margin:0 0 22px}
-h1 em{font-style:normal;color:var(--teal)}
-.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px}
+.hero{padding:56px 0 72px;background:radial-gradient(circle at 84% 16%,rgba(10,116,135,.06),transparent 48%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:start}
+.hero-copy{padding-top:24px}
+.accent-rule{width:44px;height:3px;background:var(--teal);border-radius:2px;margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(34px,4.2vw,50px);line-height:1.15;letter-spacing:-.02em;margin:0 0 22px}
+.lede{font-size:20px;line-height:1.58;color:var(--muted);max-width:34em;margin:0 0 30px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* Next event card */
-.next-event{background:var(--card);border-top:6px solid var(--teal);box-shadow:0 18px 40px rgba(19,41,75,.12);padding:26px 26px 20px}
-.next-event h2{font-family:var(--serif);color:var(--navy);font-size:26px;margin:0 0 4px}
-.next-event .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
-.luma-frame{width:100%;height:430px;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
-.next-event .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.next-event{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:24px 24px 20px}
+.next-event-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.next-event h2{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:23px;line-height:1.2;margin:0}
+.next-event .sub{color:var(--muted);font-size:15px;margin:0}
+.luma-frame{width:100%;height:430px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#faf8f5;display:block}
+.next-event .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
-/* Navy band */
-.band{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.05) 0 2px,transparent 3px);background-size:38px 38px;pointer-events:none}
-.band .wrap{position:relative;display:grid;grid-template-columns:1fr 1.3fr;gap:56px;padding-top:68px;padding-bottom:68px;align-items:start}
-.band h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,38px);line-height:1.2;margin:0}
-.band p{font-size:18px;margin:0 0 18px;color:#e6ecf4}
+/* Navy editorial band */
+.band{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(10,116,135,.28) 0%,transparent 70%);pointer-events:none}
+.band .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.35fr;gap:56px;padding-top:72px;padding-bottom:72px;align-items:start}
+.band h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.2vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0}
+.band p{font-size:19px;line-height:1.62;margin:0 0 18px;color:#e3ebf5}
 .band .btn{margin-top:8px}
 
-/* Sections */
+/* Content sections */
 section.block{padding:72px 0}
-.section-label{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:0 0 10px}
-.block h2{font-family:var(--serif);color:var(--navy);font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px}
-.block .intro{color:var(--muted);max-width:40em;margin:0 0 36px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:var(--card);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column}
-.card .num{font-size:13px;font-weight:700;letter-spacing:.1em;color:#b8323a;margin-bottom:10px}
-.card h3{font-family:var(--serif);color:var(--navy);font-size:21px;line-height:1.3;margin:0 0 10px}
-.card p{color:var(--muted);margin:0 0 20px;flex:1}
-.card a.more{font-weight:700;text-decoration:none;color:var(--teal-dark)}
-.card a.more:hover{text-decoration:underline}
+.block h2{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(26px,3vw,34px);line-height:1.22;letter-spacing:-.015em;margin:0 0 28px}
+.block .intro{color:var(--muted);max-width:38em;margin:0 0 24px;font-size:18px}
 
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+/* Get involved cards (2x2 grid) */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.card-icon{width:42px;height:42px;border-radius:var(--radius-sm);background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card h3{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:20px;line-height:1.3;margin:0 0 10px}
+.card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:17px}
+.card a.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;text-decoration:none;color:var(--teal);align-self:flex-start}
+.card a.more svg{transition:transform .16s ease}
+.card a.more:hover{color:var(--teal-hover)}
+.card a.more:hover svg{transform:translateX(3px)}
+.slack-note{margin:20px 0 0;font-size:16px;color:var(--muted)}
+.slack-note a{font-weight:600}
+
+/* What to expect */
+.tight-top{padding-top:0}
+.expect-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:44px 48px;display:grid;grid-template-columns:1fr 1.45fr;gap:48px;align-items:start}
+.expect-box h2{margin:0}
 .ticks{list-style:none;padding:0;margin:0}
-.ticks li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
-.ticks li::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;background:var(--teal);border-radius:50%}
-.ticks strong{color:var(--navy)}
+.ticks li{display:flex;align-items:flex-start;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;color:var(--ink)}
+.ticks li:first-child{padding-top:2px}
+.ticks li:last-child{border-bottom:0;padding-bottom:0}
+.tick-icon{width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:3px}
 
-/* Signup */
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:48px;align-items:start}
+.faq-grid h2{margin:0}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:700;font-size:18px;color:var(--navy);position:relative;transition:color .15s ease}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:hover{color:var(--teal)}
+.faq-list summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--teal);line-height:1}
+.faq-list details[open] summary::after{content:"\2212"}
+.faq-list details p{margin:0 0 18px;color:var(--muted);font-size:17px;line-height:1.6}
+
+/* Newsletter signup */
 .signup{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.signup-box{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-form.sub{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.signup-box{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center}
+.signup-box h2{margin-bottom:14px}
+.form-panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+form.sub{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form.sub .full{grid-column:1/-1}
-form.sub label{font-size:14px;font-weight:600;color:var(--navy);display:block;margin-bottom:4px}
-form.sub input[type=text],form.sub input[type=email]{width:100%;padding:13px 14px;border:1px solid #c9c2b6;font:inherit;background:#fff}
-form.sub input:focus{outline:2px solid var(--teal);outline-offset:1px}
+form.sub label{font-size:15px;font-weight:600;color:var(--navy);display:block;margin-bottom:5px}
+form.sub .opt{font-weight:400;color:var(--muted);font-size:14px}
+form.sub input[type=text],form.sub input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+form.sub input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,116,135,.15);outline:none}
+form.sub input[aria-invalid="true"]{border-color:var(--err)}
 form.sub .hp{position:absolute;left:-5000px}
-form.sub .small{font-size:14px;color:var(--muted);margin:2px 0 0}
-#sub-msg{font-weight:600;min-height:1.6em;margin:4px 0 0}
-#sub-msg.ok{color:#1d7a46}#sub-msg.err{color:#b8323a}
+form.sub .small{font-size:14px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+#sub-msg{font-weight:600;font-size:15px;margin:0;border-radius:var(--radius-sm);display:none;padding:11px 14px}
+#sub-msg.show{display:block}
+#sub-msg.info{color:var(--navy);background:#eaeff5}
+#sub-msg.ok{color:var(--ok);background:var(--ok-bg);border:1px solid #bbf7d0}
+#sub-msg.err{color:var(--err);background:var(--err-bg);border:1px solid #fecaca}
+#sub-msg a{color:inherit;text-decoration:underline}
 
 /* Footer */
-footer{background:var(--navy);color:#cfd8e4;font-size:15px}
-footer .wrap{padding-top:48px;padding-bottom:40px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
-footer h4{color:#fff;font-family:var(--serif);font-size:17px;margin:0 0 12px}
-footer a{color:#fff}
-footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
-.ack{border-top:1px solid rgba(255,255,255,.15)}
-.ack .wrap{display:block;padding-top:20px;padding-bottom:24px;font-size:14px}
+footer{background:var(--navy-deep);color:#cbd5e1;font-size:15px}
+footer .wrap{padding-top:52px;padding-bottom:44px;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-family:var(--serif);font-weight:700;font-size:16px;margin:0 0 14px}
+footer p{margin:0 0 10px;line-height:1.6}
+footer a{color:#e2e8f0;text-decoration-color:rgba(226,232,240,.4)}
+footer a:hover{color:#fff;text-decoration-color:#fff}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:0 0 9px}
+.ack{border-top:1px solid rgba(255,255,255,.12)}
+.ack .wrap{display:block;padding-top:20px;padding-bottom:24px;font-size:14px;color:#b6c3d4}
 
-@media (max-width:900px){
-  .hero .wrap,.band .wrap,.split,.signup-box{grid-template-columns:1fr;gap:32px}
+/* Responsive */
+@media (max-width:960px){
+  .hero .wrap,.band .wrap,.expect-box,.faq-grid,.signup-box{grid-template-columns:1fr;gap:32px}
+  .hero-copy{padding-top:0}
   .cards{grid-template-columns:1fr}
-  footer .wrap{grid-template-columns:1fr}
-  .hero{padding:40px 0 48px}
+  footer .wrap{grid-template-columns:1fr;gap:28px}
+  .hero{padding:36px 0 52px}
+  section.block{padding:52px 0}
+  .tight-top{padding-top:0}
+  .expect-box{padding:32px 28px}
+}
+@media (max-width:780px){
+  [id]{scroll-margin-top:124px}
+  .site-header .wrap{flex-wrap:wrap;gap:10px 16px;padding-top:12px;padding-bottom:10px}
+  nav.main{order:3;width:100%;border-top:1px solid var(--line);padding-top:8px}
+  nav.main ul{gap:18px;flex-wrap:wrap}
+  nav.main a{font-size:15px}
 }
 @media (max-width:560px){
-  .masthead .wrap{flex-direction:column;align-items:flex-start}
-  nav.main ul{gap:20px;justify-content:flex-start}
+  .wrap{padding:0 18px}
+  .brand-text{font-size:16px}
+  .brand-mark{width:36px;height:36px}
   form.sub{grid-template-columns:1fr}
+  .form-panel{padding:22px 18px}
   .next-event{padding:20px 16px 16px}
-  .luma-frame{height:480px}
+  .luma-frame{height:470px}
+  .expect-box{padding:26px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
+<header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Effective Altruism Canberra home">
-      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#13294b"/><circle cx="22" cy="20" r="9" fill="none" stroke="#fff" stroke-width="3"/><rect x="18" y="30" width="8" height="3" fill="#0c869b"/><rect x="19" y="35" width="6" height="2.5" fill="#0c869b"/></svg>
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="5" fill="#12284a"/>
+        <path d="M22 9.5a9.5 9.5 0 0 0-5.8 17c.9.7 1.5 1.7 1.7 2.8h8.2c.2-1.1.8-2.1 1.7-2.8a9.5 9.5 0 0 0-5.8-17Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+        <rect x="17.5" y="32" width="9" height="2.6" rx="1.3" fill="#2ea7bc"/>
+        <rect x="19" y="36.2" width="6" height="2.4" rx="1.2" fill="#2ea7bc"/>
+      </svg>
       <span class="brand-text">Effective Altruism<br>Canberra</span>
     </a>
-    <div class="head-actions">
-      <a class="btn btn-navy" href="#subscribe">Subscribe</a>
-      <a class="btn btn-teal" href="#next-event">Next event</a>
-    </div>
+
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#next-event">Events</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#get-involved">Get involved</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-navy btn-sm" href="#subscribe">Subscribe</a>
   </div>
 </header>
-<nav class="main" aria-label="Main">
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#next-event">Events</a></li>
-    <li><a href="#get-involved">Get involved</a></li>
-    <li><a href="#subscribe">Newsletter</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
 
 <main id="main">
   <section class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
+        <div class="accent-rule" aria-hidden="true"></div>
         <h1>For Canberrans who want to do the most good they can</h1>
         <p class="lede">We run dinners and talks for people who use evidence to work out how to help others. Many of us work in policy and the public service. Newcomers are welcome.</p>
         <div class="hero-ctas">
@@ -171,12 +248,14 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
       </div>
 
       <div class="next-event" id="next-event">
-        <h2>Next event</h2>
-        <p class="sub">Events are free. Register on Luma.</p>
-        <iframe class="luma-frame" src="https://luma.com/embed/calendar/cal-GEkdsaXIyrTg3vf/events" title="Upcoming Effective Altruism Canberra events" loading="lazy" allowfullscreen></iframe>
+        <div class="next-event-head">
+          <h2>Next event</h2>
+          <p class="sub">Events are free. Register on Luma.</p>
+        </div>
+        <iframe class="luma-frame" src="https://luma.com/embed/calendar/cal-GEkdsaXIyrTg3vf/events" title="Upcoming Effective Altruism Canberra events" allowfullscreen></iframe>
         <div class="foot">
           <span>Follow the calendar to hear about new dates.</span>
-          <a class="btn btn-navy" href="https://luma.com/eacbr" target="_blank" rel="noopener">Follow on Luma</a>
+          <a class="btn btn-navy btn-sm" href="https://luma.com/eacbr" target="_blank" rel="noopener">Follow on Luma</a>
         </div>
       </div>
     </div>
@@ -184,10 +263,13 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
 
   <section class="band" id="about">
     <div class="wrap">
-      <h2>What is effective altruism?</h2>
+      <div>
+        <div class="accent-rule" aria-hidden="true"></div>
+        <h2>What is effective altruism?</h2>
+      </div>
       <div>
         <p>It asks how we can do the most good with our time, money and skills, and answers using the best evidence available.</p>
-        <p>For most people that means giving effectively, choosing a high-impact career, or both.</p>
+        <p>People in the community focus on pressing, neglected problems — including global health, animal welfare and AI safety — through effective giving, high-impact careers, or both.</p>
         <a class="btn btn-ghost" href="https://effectivealtruism.org.au/introduction-to-effective-altruism/" target="_blank" rel="noopener">Read the introduction</a>
       </div>
     </div>
@@ -198,32 +280,85 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
       <h2>Get involved</h2>
       <div class="cards">
         <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
           <h3>Come to a dinner</h3>
           <p>Have dinner and a chat with people who care about doing good. Come alone or bring a friend.</p>
-          <a class="more" href="#next-event">See the next event</a>
+          <a class="more" href="#next-event">See the next event <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
         <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+          </div>
+          <h3>Grab a 1-on-1 coffee</h3>
+          <p>Prefer to meet one-on-one first? Send us an email to grab a coffee or have a quick chat with an organiser.</p>
+          <a class="more" href="mailto:effective.altruism.canberra@gmail.com?subject=1-on-1%20coffee%20chat">Email for a coffee <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
           <h3>Take the Intro Course</h3>
           <p>A free six-week course in small groups, run by EA Australia.</p>
-          <a class="more" href="https://effectivealtruism.org.au/intro-course/" target="_blank" rel="noopener">About the course</a>
+          <a class="more" href="https://effectivealtruism.org.au/intro-course/" target="_blank" rel="noopener">About the course <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
         <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
           <h3>Get event emails</h3>
           <p>Hear about Canberra events and get the EA Australia newsletter.</p>
-          <a class="more" href="#subscribe">Sign up</a>
+          <a class="more" href="#subscribe">Sign up <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </div>
+      </div>
+      <p class="slack-note">Want to join the Australian EAs Slack? <a href="mailto:effective.altruism.canberra@gmail.com?subject=Slack%20invite">Email for Slack</a>.</p>
+    </div>
+  </section>
+
+  <section class="block tight-top">
+    <div class="wrap">
+      <div class="expect-box">
+        <h2>What to expect</h2>
+        <ul class="ticks">
+          <li>
+            <span class="tick-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>We talk about real decisions, like careers, giving and where to focus.</span>
+          </li>
+          <li>
+            <span class="tick-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>People disagree, and that's fine.</span>
+          </li>
+          <li>
+            <span class="tick-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>We're non-partisan, and you come in a personal capacity.</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
-    <div class="wrap split">
-      <h2>What to expect</h2>
-      <ul class="ticks">
-        <li>We talk about real decisions, like careers, giving and where to focus.</li>
-        <li>People disagree, and that's fine.</li>
-        <li>We're non-partisan, and you come in a personal capacity.</li>
-      </ul>
+  <section class="block tight-top" id="faq">
+    <div class="wrap faq-grid">
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Do I need to have read anything beforehand?</summary>
+          <p>No. Curiosity is enough — you don't need any background in effective altruism to come along.</p>
+        </details>
+        <details>
+          <summary>Who usually comes?</summary>
+          <p>A mix of ANU students, public servants, EA Australia staff and other Canberrans interested in doing good.</p>
+        </details>
+        <details>
+          <summary>What happens at a dinner?</summary>
+          <p>We meet at a local restaurant for a relaxed meal and conversation. Events are free to attend and everyone buys their own food and drinks. You're welcome to come alone or bring a friend.</p>
+        </details>
+        <details>
+          <summary>Just visiting Canberra?</summary>
+          <p>You're very welcome to drop into an event while you're in town, or <a href="mailto:effective.altruism.canberra@gmail.com?subject=Visiting%20Canberra">email us</a> if you'd like to grab a coffee or connect with local folks.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -233,16 +368,27 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
         <h2>Get event emails</h2>
         <p class="intro" style="margin-bottom:0">You'll get EA Canberra event emails and the EA Australia newsletter. You can unsubscribe any time.</p>
       </div>
-      <form class="sub" id="sub-form" novalidate>
-        <div><label for="fname">First name</label><input id="fname" name="FNAME" type="text" autocomplete="given-name"></div>
-        <div><label for="lname">Last name</label><input id="lname" name="LNAME" type="text" autocomplete="family-name"></div>
-        <div class="full"><label for="email">Email</label><input id="email" name="EMAIL" type="email" autocomplete="email" required></div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="full"><button class="btn btn-navy" type="submit">Subscribe</button></div>
-        <p class="small full">We use Kit and EA Australia's email system. See EAA's <a href="https://effectivealtruism.org.au/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
-        <p id="sub-msg" class="full" role="status" aria-live="polite"></p>
-      </form>
-      <iframe name="eaa-sink" title="" hidden></iframe>
+      <div class="form-panel">
+        <form class="sub" id="sub-form" novalidate>
+          <div>
+            <label for="fname">First name <span class="opt">(optional)</span></label>
+            <input id="fname" name="FNAME" type="text" autocomplete="given-name">
+          </div>
+          <div>
+            <label for="lname">Last name <span class="opt">(optional)</span></label>
+            <input id="lname" name="LNAME" type="text" autocomplete="family-name">
+          </div>
+          <div class="full">
+            <label for="email">Email</label>
+            <input id="email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="full"><button class="btn btn-navy" id="sub-btn" type="submit">Subscribe</button></div>
+          <p class="small full">We use Kit and EA Australia's email system. See EAA's <a href="https://effectivealtruism.org.au/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+          <p id="sub-msg" class="full" role="status" aria-live="polite"></p>
+        </form>
+        <iframe name="eaa-sink" title="Newsletter submission" hidden></iframe>
+      </div>
     </div>
   </section>
 </main>
@@ -252,11 +398,13 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
     <div>
       <h4>Effective Altruism Canberra</h4>
       <p>A local group connected to <a href="https://effectivealtruism.org.au/" target="_blank" rel="noopener">Effective Altruism Australia</a>.</p>
+      <p><a href="code-of-conduct.html">Code of Conduct</a></p>
     </div>
     <div>
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:effective.altruism.canberra@gmail.com">effective.altruism.canberra@gmail.com</a></li>
+        <li><a href="mailto:effective.altruism.canberra@gmail.com?subject=Slack%20invite">Email for Slack</a></li>
         <li><a href="https://luma.com/eacbr" target="_blank" rel="noopener">Events on Luma</a></li>
       </ul>
     </div>
@@ -264,11 +412,15 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:0 0 8px}
       <h4>Learn more</h4>
       <ul>
         <li><a href="https://effectivealtruism.org.au/intro-course/" target="_blank" rel="noopener">Intro Course</a></li>
+        <li><a href="https://80000hours.org/" target="_blank" rel="noopener">80,000 Hours (careers)</a></li>
+        <li><a href="https://www.givewell.org/" target="_blank" rel="noopener">GiveWell (giving)</a></li>
         <li><a href="https://www.effectivealtruism.org/" target="_blank" rel="noopener">effectivealtruism.org</a></li>
       </ul>
     </div>
   </div>
-  <div class="ack"><div class="wrap">We acknowledge the Ngunnawal people, Traditional Custodians of the land where we meet, and pay our respects to Elders past and present.</div></div>
+  <div class="ack">
+    <div class="wrap">We acknowledge the Ngunnawal people, Traditional Custodians of the land where we meet, and pay our respects to Elders past and present.</div>
+  </div>
 </footer>
 
 <script>
@@ -281,16 +433,25 @@ var CONFIG = {
 };
 (function(){
   var form = document.getElementById('sub-form');
+  var btn = document.getElementById('sub-btn');
+  var emailInput = document.getElementById('email');
   var msg = document.getElementById('sub-msg');
-  function say(t, cls){ msg.textContent = t; msg.className = 'full ' + (cls||''); }
+
+  function say(text, cls, isHtml){
+    if(isHtml){ msg.innerHTML = text; } else { msg.textContent = text; }
+    msg.className = 'full show ' + (cls || 'info');
+  }
+  emailInput.addEventListener('input', function(){ emailInput.removeAttribute('aria-invalid'); });
+
   function toKit(data){
     if(!CONFIG.kitFormId){ return Promise.resolve({result:'skip'}); }
     var body = new FormData();
     body.append('email_address', data.email);
     body.append('fields[first_name]', data.fname);
     body.append('fields[last_name]', data.lname);
-    return fetch('https://app.kit.com/forms/' + CONFIG.kitFormId + '/subscriptions', { method:'POST', body:body, headers:{'Accept':'application/json'} })
-      .then(function(r){ return r.ok ? {result:'success'} : {result:'error'}; })
+    return fetch('https://app.kit.com/forms/' + CONFIG.kitFormId + '/subscriptions', {
+      method: 'POST', body: body, headers: {'Accept': 'application/json'}
+    }).then(function(r){ return r.ok ? {result:'success'} : {result:'error'}; })
       .catch(function(){ return {result:'error'}; });
   }
   function toEAA(data){
@@ -304,13 +465,26 @@ var CONFIG = {
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(form.website.value){ return; }
-    var data = { fname: form.FNAME.value.trim(), lname: form.LNAME.value.trim(), email: form.EMAIL.value.trim() };
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){ say('Please enter a valid email address.', 'err'); return; }
-    say('Signing you up...');
+    var data = { fname: form.FNAME.value.trim(), lname: form.LNAME.value.trim(), email: emailInput.value.trim() };
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+      emailInput.setAttribute('aria-invalid', 'true');
+      emailInput.focus();
+      say('Please enter a valid email address.', 'err');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Signing you up…';
+    say('Signing you up…', 'info');
     toEAA(data);
     toKit(data).then(function(r){
-      if(r.result === 'success' || r.result === 'skip'){ say("Thanks, you're signed up.", 'ok'); form.reset(); }
-      else { say('Something went wrong. Please email us instead.', 'err'); }
+      btn.disabled = false;
+      btn.textContent = 'Subscribe';
+      if(r.result === 'success' || r.result === 'skip'){
+        say("Thanks, you're signed up.", 'ok');
+        form.reset();
+      } else {
+        say('Something went wrong. Please email <a href="mailto:effective.altruism.canberra@gmail.com">effective.altruism.canberra@gmail.com</a> instead.', 'err', true);
+      }
     });
   });
 })();
