@@ -143,8 +143,10 @@ form.sub .full{grid-column:1/-1}
 form.sub label{font-size:15px;font-weight:600;color:var(--navy);display:block;margin-bottom:5px}
 form.sub .opt{font-weight:400;color:var(--muted);font-size:14px}
 form.sub input[type=text],form.sub input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
-form.sub input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,116,135,.15);outline:none}
+form.sub input[type=text]:focus,form.sub input[type=email]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,116,135,.15);outline:none}
 form.sub input[aria-invalid="true"]{border-color:var(--err)}
+form.sub label.check{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:16px;font-weight:400;color:var(--ink);cursor:pointer;line-height:1.4}
+form.sub label.check input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--teal);cursor:pointer}
 form.sub .hp{position:absolute;left:-5000px}
 form.sub .small{font-size:14px;color:var(--muted);margin:2px 0 0;line-height:1.5}
 #sub-msg{font-weight:600;font-size:15px;margin:0;border-radius:var(--radius-sm);display:none;padding:11px 14px}
@@ -364,6 +366,12 @@ footer li{margin:0 0 9px}
             <label for="email">Email</label>
             <input id="email" name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
+          <div class="full">
+            <label class="check" for="coffee">
+              <input id="coffee" name="COFFEE" type="checkbox">
+              <span>Also meet for a coffee?</span>
+            </label>
+          </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="full"><button class="btn btn-navy" id="sub-btn" type="submit">Subscribe</button></div>
           <p class="small full">We use Kit and EA Australia's email system. See EAA's <a href="https://effectivealtruism.org.au/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
@@ -411,12 +419,14 @@ footer li{margin:0 0 9px}
    2) EAA newsletter via its normal form POST, sent into a hidden iframe so the visitor stays here. */
 var CONFIG = {
   kitFormId: "10267214", // Kit form "eacbr.au website signup"
+  kitCoffeeTagId: "26726047", // Kit tag "Coffee?"
   eaa: "https://donations.effectivealtruism.org.au/newsletter/"
 };
 (function(){
   var form = document.getElementById('sub-form');
   var btn = document.getElementById('sub-btn');
   var emailInput = document.getElementById('email');
+  var coffeeInput = document.getElementById('coffee');
   var msg = document.getElementById('sub-msg');
 
   function say(text, cls, isHtml){
@@ -431,6 +441,9 @@ var CONFIG = {
     body.append('email_address', data.email);
     body.append('fields[first_name]', data.fname);
     body.append('fields[last_name]', data.lname);
+    if(data.coffee && CONFIG.kitCoffeeTagId){
+      body.append('tags[]', CONFIG.kitCoffeeTagId);
+    }
     return fetch('https://app.kit.com/forms/' + CONFIG.kitFormId + '/subscriptions', {
       method: 'POST', body: body, headers: {'Accept': 'application/json'}
     }).then(function(r){ return r.ok ? {result:'success'} : {result:'error'}; })
@@ -447,7 +460,7 @@ var CONFIG = {
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(form.website.value){ return; }
-    var data = { fname: form.FNAME.value.trim(), lname: form.LNAME.value.trim(), email: emailInput.value.trim() };
+    var data = { fname: form.FNAME.value.trim(), lname: form.LNAME.value.trim(), email: emailInput.value.trim(), coffee: coffeeInput.checked };
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
       emailInput.setAttribute('aria-invalid', 'true');
       emailInput.focus();
@@ -462,7 +475,7 @@ var CONFIG = {
       btn.disabled = false;
       btn.textContent = 'Subscribe';
       if(r.result === 'success' || r.result === 'skip'){
-        say("Thanks, you're signed up.", 'ok');
+        say(data.coffee ? "Thanks, you're signed up — we'll be in touch about grabbing a coffee." : "Thanks, you're signed up.", 'ok');
         form.reset();
       } else {
         say('Something went wrong. Please email <a href="mailto:effective.altruism.canberra@gmail.com">effective.altruism.canberra@gmail.com</a> instead.', 'err', true);

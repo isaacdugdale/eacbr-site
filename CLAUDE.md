@@ -1,17 +1,25 @@
 # CLAUDE.md — Effective Altruism Canberra (`eacbr.au`)
 
 ## Overview
-Static GitHub Pages website for **Effective Altruism Canberra** (`https://eacbr.au/`), hosted from `github.com/isaacdugdale/eacbr-site`.
+Static GitHub Pages website for **Effective Altruism Canberra** (`https://eacbr.au/`), hosted from `github.com/isaacdugdale/eacbr-site` and edited locally at `/Users/isaacdugdale/Documents/Claude/Projects/EACBR` (shared between Gemini/Antigravity and Claude Code).
 
 Files:
 - `index.html` — Main single-page site (HTML, CSS, and JS in one self-contained file).
-- `code-of-conduct.html` — Code of Conduct page (adapted from EAGxAustralasia, CEA's guiding principles, and EA Melbourne), linked from the footer.
+- `code-of-conduct.html` — Code of Conduct page (adapted from EAGxAustralasia, CEA's guiding principles, and EA Melbourne with permission), linked from the footer.
 - `favicon.svg` — Site icon (kept in sync with the inline `.brand-mark` SVG in `index.html` and `code-of-conduct.html`).
 - `CNAME` — Custom domain (`eacbr.au`). Do not edit or delete.
+- `.gitignore` — Ignores `.DS_Store`.
+- `CLAUDE.md` / `AGENTS.md` — Shared project rules, processes, and to-dos for both Claude and Gemini/Antigravity.
+
+## Working process (Gemini, Claude & GitHub Desktop)
+1. **Sync first:** Before starting any edit, pull latest from `origin/main` (click **Fetch origin / Pull origin** in GitHub Desktop, or run `git pull`). This avoids merge conflicts when switching between Gemini, Claude, and GitHub's web editor.
+2. **Edit locally, preview locally:** Let Gemini or Claude edit files directly in `/Users/isaacdugdale/Documents/Claude/Projects/EACBR`. Preview in Chrome via `python3 -m http.server 8000` → `http://localhost:8000` (so `/` and `code-of-conduct.html` behave identically to `eacbr.au`).
+3. **Commit & push via GitHub Desktop:** Review the visual diff in GitHub Desktop, verify there are no conflict markers (`<<<<<<<`), then click **Commit to main** → **Push origin**. Live `eacbr.au` updates in ~1 minute.
+4. **Events live on Luma:** Never hardcode event dates in `index.html`. Add or update events on the EA Canberra Luma calendar (`https://luma.com/eacbr`) and they appear on the site automatically.
+5. **Collaborator access:** Adding someone under GitHub **Settings → Collaborators** gives Write (edit/push) access on this personal repo. For multiple full Admins, transfer the repo to a free GitHub Organization. Co-organisers posting events also need Luma Calendar Admin access.
 
 ## Core constraints
-- **Zero-build static HTML:** Keep pages self-contained with no build tools, bundlers, or external JS frameworks. Organisers sometimes edit `index.html` directly in GitHub's web editor or via LLM copy-paste, so keep it compact and readable.
-- **Events live on Luma:** Upcoming events appear automatically via the Luma embed. Never hardcode event dates into `index.html`.
+- **Zero-build static HTML:** Keep pages self-contained with no build tools, bundlers, or external JS frameworks. Organisers should still be able to read or tweak `index.html` directly if needed.
 - **Keep `favicon.svg` and `.brand-mark` in sync** across `index.html` and `code-of-conduct.html` if the logo mark changes.
 
 ## Integrations — do not break
@@ -28,11 +36,15 @@ Files:
    - Contact email: `effective.altruism.canberra@gmail.com` (forwards to Isaac's work inbox — used for 1-on-1 coffee requests, "Email for Slack", visitor inquiries, and Code of Conduct reports).
    - Preserve the Ngunnawal Acknowledgement of Country in the footer verbatim.
 
-## Voice & copy guidelines
-- **Australian English (`en-AU`)**, plainspoken, calm, and human.
-- Audience includes ANU students, public servants, EA Australia staff, and other Canberrans.
-- When naming cause areas, keep the order: **global health, animal welfare and AI safety**.
-- **Avoid:** startup/charity hype, jargon, decorative numbering (`01 / 02 / 03`), bold-lead-in list clichés (`**Practical.** ...`), and invented facts (such as specific venues or schedules not already on the page).
+## Voice, copy & layout decisions (do not regress)
+- **Australian English (`en-AU`)**, plainspoken, calm, and understated.
+- Audience includes **ANU students, public servants, EA Australia staff**, and other Canberrans.
+- **Hero:** Heading is *"For Canberrans who want to do more good"*. Keep it button-free — do **not** re-add redundant "See the next event" / "Get event emails" buttons in the hero (events are right beside it and `Subscribe` is in the sticky header).
+- **Cause areas:** Mention **global health, animal welfare and AI safety** in that exact order, slim and non-duplicative.
+- **Get involved:** 2×2 card grid (`Come to a dinner`, `Grab a 1-on-1 coffee`, `Take the Intro Course`, `Get event emails`) plus the **Email for Slack** line underneath.
+- **What to expect:** Plain bullet points (`ul.expect-list` with subtle teal markers) — do **not** use circled checkmarks/ticks.
+- **Common questions (FAQ):** Native `<details>` accordion covering prior reading, who usually comes, dinner format (free to attend, buy your own food/drinks), and visiting Canberra. **Do not add an "Is it political?" question.**
+- **Avoid:** startup/charity hype, jargon, decorative numbering (`01 / 02 / 03`), bold-lead-in list clichés (`**Practical.** ...`), and invented venues or schedules.
 
 ## Visual design notes
 - **Civic editorial aesthetic:** warm archival paper `#f6f3ee`, deep navy `#12284a` / `#0d1f3a`, accessible teal `#0a7487` (WCAG AA ~5.3:1 with white text; hover `#085d6c`).
@@ -40,5 +52,7 @@ Files:
 - **Accessibility:** Maintain `:focus-visible` outlines, `scroll-margin-top` offsets for the sticky header (`88px` desktop, `124px` mobile), native `<details>` FAQ, and `@media (prefers-reduced-motion: reduce)`.
 
 ## To-do
-- [ ] **Add real people photos (and optional named organiser strip):** Add 1–2 genuine photos from EA Canberra dinners/events to lower first-event anxiety and make the page feel warmer and more human.
+- [ ] **Add real people photos (and optional named organiser strip):** Add 1–2 genuine photos from EA Canberra dinners/events to lower first-event anxiety and make the page warmer.
 - [ ] **Code of Conduct follow-up:** Optionally add an anonymous reporting form or named local welfare contact to `code-of-conduct.html` if EA Canberra sets those up later.
+- [ ] **Optional PR previews:** Connect `github.com/isaacdugdale/eacbr-site` to Cloudflare Pages or Netlify (free, zero build command) for automatic live preview URLs on Pull Requests while keeping `eacbr.au` on GitHub Pages.
+- [ ] **Optional multi-admin setup:** Transfer `eacbr-site` to a free GitHub Organization when adding a co-organiser who needs full Admin access.
