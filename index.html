@@ -420,6 +420,7 @@ footer li{margin:0 0 9px}
 var CONFIG = {
   kitFormId: "10267214", // Kit form "eacbr.au website signup"
   kitCoffeeTagId: "26726047", // Kit tag "Coffee?"
+  coffeeWebhook: "https://script.google.com/macros/s/AKfycbxi6SWyEc5BkW_Z-VCZVN9GVoRwKfmZRk-kTnsFt8PiHlyvYX_Yq9nUJIbUpr4UQKi6Pw/exec",
   eaa: "https://donations.effectivealtruism.org.au/newsletter/"
 };
 (function(){
@@ -457,6 +458,11 @@ var CONFIG = {
     });
     document.body.appendChild(f); f.submit(); setTimeout(function(){ f.remove(); }, 2000);
   }
+  function notifyCoffee(data){
+    if(!data.coffee || !CONFIG.coffeeWebhook){ return; }
+    var body = new URLSearchParams({ fname: data.fname, lname: data.lname, email: data.email, website: '' });
+    fetch(CONFIG.coffeeWebhook, { method: 'POST', mode: 'no-cors', body: body }).catch(function(){});
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(form.website.value){ return; }
@@ -471,6 +477,7 @@ var CONFIG = {
     btn.textContent = 'Signing you up…';
     say('Signing you up…', 'info');
     toEAA(data);
+    notifyCoffee(data);
     toKit(data).then(function(r){
       btn.disabled = false;
       btn.textContent = 'Subscribe';
