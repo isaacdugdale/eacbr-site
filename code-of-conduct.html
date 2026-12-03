@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code of Conduct — Effective Altruism Canberra</title>
 <meta name="description" content="Code of Conduct for Effective Altruism Canberra events, dinners, 1-on-1s, and online community spaces.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#12284a">
 <script>
 (function(){try{var t=localStorage.getItem('eacbr-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content','#0c1524');}}}}catch(e){}})();
 </script>
-<link rel="canonical" href="https://eacbr.au/code-of-conduct">
+<link rel="canonical" href="https://eacbr.au/code-of-conduct.html">
+<meta property="og:site_name" content="Effective Altruism Canberra">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Code of Conduct — Effective Altruism Canberra">
+<meta property="og:description" content="Code of Conduct for Effective Altruism Canberra events, dinners, 1-on-1s, and online community spaces.">
+<meta property="og:url" content="https://eacbr.au/code-of-conduct.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://eacbr.au/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Effective Altruism Canberra — For Canberrans who want to do more good">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code of Conduct — Effective Altruism Canberra">
+<meta name="twitter:description" content="Code of Conduct for Effective Altruism Canberra events, dinners, 1-on-1s, and online community spaces.">
+<meta name="twitter:image" content="https://eacbr.au/og-image.jpg">
+<meta name="twitter:image:alt" content="Effective Altruism Canberra — For Canberrans who want to do more good">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +69,7 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:96px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-underline-offset:3px}
 a:hover{color:var(--teal-hover)}
@@ -66,7 +82,7 @@ main:focus{outline:none}
 .skip:focus{left:12px;box-shadow:0 4px 14px rgba(0,0,0,.24)}
 
 .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;padding-top:10px;padding-bottom:10px}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;min-height:74px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--heading);flex:none}
 .brand:hover{color:var(--heading)}
 .brand-mark{width:40px;height:40px;flex:none;border-radius:4px;display:block}
@@ -101,6 +117,7 @@ li{margin:0 0 8px}
 footer{background:var(--footer-bg);color:#cbd5e1;font-size:.9375rem}
 :root[data-theme="dark"] footer{border-top:1px solid var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{border-top:1px solid var(--line)}}
+.doc a,footer a{overflow-wrap:anywhere}
 footer a{color:#e2e8f0;text-decoration-color:rgba(226,232,240,.58)}
 footer a:hover{color:#fff;text-decoration-color:#fff}
 .ack .wrap{padding-top:22px;padding-bottom:26px;font-size:.875rem;color:#b6c3d4;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -109,11 +126,35 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
   .wrap{padding:0 18px}
   main{padding:32px 0 48px}
   .doc{padding:28px 22px}
+  .brand{gap:9px}
   .brand-text{font-size:1rem}
   .brand-mark{width:36px;height:36px}
+  .theme-toggle{width:36px;height:36px}
+  .back-link{font-size:.9375rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+@media print{
+  :root,:root[data-theme="dark"]{
+    color-scheme:light;
+    --bg:#ffffff; --card:#ffffff; --heading:#000000; --ink:#111111; --muted:#333333;
+    --teal:#0a7487; --line:#cccccc; --footer-bg:#ffffff;
+  }
+  body{background:#fff;color:#111;font-size:10.5pt;line-height:1.5}
+  .skip,.header-actions{display:none !important}
+  .site-header{position:static;background:#fff;border-top:0;border-bottom:1px solid #ccc}
+  .site-header .wrap{min-height:0;padding:8pt 0}
+  main{padding:16pt 0}
+  .doc{max-width:none;border:0;padding:0}
+  h1,h2,h3{color:#000;break-after:avoid}
+  h2{border-top:1px solid #ccc;margin-top:16pt;padding-top:12pt}
+  li{break-inside:avoid}
+  a{color:#111;text-decoration:underline}
+  .doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;word-break:break-all}
+  footer{background:#fff;color:#333;border-top:1px solid #ccc;margin-top:16pt}
+  footer a,.ack .wrap{color:#333}
+  .ack .wrap{padding:10pt 0}
 }
 </style>
 </head>
@@ -207,7 +248,7 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
 <footer>
   <div class="ack">
     <div class="wrap">
-      <span>We acknowledge the Ngunnawal people, Traditional Custodians of the land where we meet, and pay our respects to Elders past and present.</span>
+      <span>We acknowledge the Ngunnawal and Ngambri people, Traditional Custodians of the land where we meet, and pay our respects to Elders past and present.</span>
       <a href="/">eacbr.au</a>
     </div>
   </div>

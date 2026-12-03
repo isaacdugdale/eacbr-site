@@ -1,19 +1,23 @@
 # CLAUDE.md — Effective Altruism Canberra (`eacbr.au`)
 
 ## Overview
-Static GitHub Pages website for **Effective Altruism Canberra** (`https://eacbr.au/`), hosted from `github.com/isaacdugdale/eacbr-site` and edited locally at `/Users/isaacdugdale/Documents/Claude/Projects/EACBR` (shared between Gemini/Antigravity and Claude Code).
+Static GitHub Pages website for **Effective Altruism Canberra** (`https://eacbr.au/`), hosted from `github.com/isaacdugdale/eacbr-site` and edited locally at `/Users/isaacdugdale/Documents/Claude/Projects/EACBR/EACBR-Site` (shared between Gemini/Antigravity and Claude Code).
 
 Files:
-- `index.html` — Main single-page site (HTML, CSS, and JS in one self-contained file).
+- `index.html` — Main single-page site (HTML, CSS, and JS in one self-contained file, including light/dark mode).
 - `code-of-conduct.html` — Code of Conduct page (adapted from EAGxAustralasia, CEA's guiding principles, and EA Melbourne with permission), linked from the footer.
-- `favicon.svg` — Site icon (kept in sync with the inline `.brand-mark` SVG in `index.html` and `code-of-conduct.html`).
+- `404.html` — Branded fallback page for mistyped URLs.
+- `favicon.svg` — Site icon (kept in sync with the inline `.brand-mark` SVG in `index.html`, `code-of-conduct.html`, and `404.html`).
+- `og-image.jpg` — 1200×630 social preview card for Open Graph / Twitter Cards.
+- `robots.txt` / `sitemap.xml` — Search engine discovery files.
+- `_config.yml` — Excludes `CLAUDE.md`, `AGENTS.md`, `.DS_Store`, and `.gitignore` from GitHub Pages publishing.
 - `CNAME` — Custom domain (`eacbr.au`). Do not edit or delete.
 - `.gitignore` — Ignores `.DS_Store`.
 - `CLAUDE.md` / `AGENTS.md` — Shared project rules, processes, and to-dos for both Claude and Gemini/Antigravity.
 
 ## Working process (Gemini, Claude & GitHub Desktop)
 1. **Sync first:** Before starting any edit, pull latest from `origin/main` (click **Fetch origin / Pull origin** in GitHub Desktop, or run `git pull`). This avoids merge conflicts when switching between Gemini, Claude, and GitHub's web editor.
-2. **Edit locally, preview locally:** Let Gemini or Claude edit files directly in `/Users/isaacdugdale/Documents/Claude/Projects/EACBR`. Preview in Chrome via `python3 -m http.server 8000` → `http://localhost:8000` (so `/` and `code-of-conduct.html` behave identically to `eacbr.au`).
+2. **Edit locally, preview locally:** Let Gemini or Claude edit files directly in `/Users/isaacdugdale/Documents/Claude/Projects/EACBR/EACBR-Site`. Preview in Chrome via `python3 -m http.server 8000` → `http://localhost:8000` (so `/` and `code-of-conduct.html` behave identically to `eacbr.au`).
 3. **Commit & push via GitHub Desktop:** Review the visual diff in GitHub Desktop, verify there are no conflict markers (`<<<<<<<`), then click **Commit to main** → **Push origin**. Live `eacbr.au` updates in ~1 minute.
 4. **Events live on Luma:** Never hardcode event dates in `index.html`. Add or update events on the EA Canberra Luma calendar (`https://luma.com/eacbr`) and they appear on the site automatically.
 5. **Collaborator access:** Adding someone under GitHub **Settings → Collaborators** gives Write (edit/push) access on this personal repo. For multiple full Admins, transfer the repo to a free GitHub Organization. Co-organisers posting events also need Luma Calendar Admin access.
@@ -34,7 +38,7 @@ Files:
    - Preserve `CONFIG.kitFormId` (`"10267214"`), `CONFIG.eaa`, the `website` honeypot field, button disable-on-submit, and `mailto:effective.altruism.canberra@gmail.com` error fallback.
 3. **Contact, Slack, 1-on-1 coffee & Acknowledgement:**
    - Contact email: `effective.altruism.canberra@gmail.com` (forwards to Isaac's work inbox — used for 1-on-1 coffee requests, "Email for Slack", visitor inquiries, and Code of Conduct reports).
-   - Preserve the Ngunnawal Acknowledgement of Country in the footer verbatim.
+   - Preserve the Ngunnawal and Ngambri Acknowledgement of Country in the footer verbatim.
 
 ## Voice, copy & layout decisions (do not regress)
 - **Australian English (`en-AU`)**, plainspoken, calm, and understated.
