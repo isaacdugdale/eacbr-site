@@ -39,6 +39,10 @@ Files:
 3. **Contact, Slack, 1-on-1 coffee & Acknowledgement:**
    - Contact email: `effective.altruism.canberra@gmail.com` (forwards to Isaac's work inbox — used for 1-on-1 coffee requests, "Email for Slack", visitor inquiries, and Code of Conduct reports).
    - Preserve the Ngunnawal and Ngambri Acknowledgement of Country in the footer verbatim.
+4. **Analytics & UTM tracking:**
+   - **Cloudflare Web Analytics:** Verbatim `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "980c959dd97a4c058dc6119b0e35e2df"}'>` right before `</body>` in `index.html` and `code-of-conduct.html`. Cookieless, no banner needed.
+   - **Outbound UTMs:** Links from `eacbr.au` to `effectivealtruism.org.au` and `luma.com/eacbr` use `utm_source=eacbr&utm_medium=referral&utm_campaign=eacbr_site&utm_content=<placement>` (keep `data-print-url` clean for printouts; do not tag the Luma embed iframe, privacy policy, or JSON-LD `sameAs`).
+   - **Inbound UTMs:** `index.html` captures `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` in `sessionStorage` (`eacbr-utm`) and forwards any present values to `CONFIG.coffeeWebhook` on coffee signups.
 
 ## Voice, copy & layout decisions (do not regress)
 - Follow `/Users/isaacdugdale/Documents/Claude/Projects/About Me/website-copy-style.md` for all site copy (zero em/en dashes, plain short sentences, Australian English, practical metadata up front, no hype or urgency).
