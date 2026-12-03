@@ -6,6 +6,9 @@
 <title>Code of Conduct — Effective Altruism Canberra</title>
 <meta name="description" content="Code of Conduct for Effective Altruism Canberra events, dinners, 1-on-1s, and online community spaces.">
 <meta name="theme-color" content="#12284a">
+<script>
+(function(){try{var t=localStorage.getItem('eacbr-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content','#0c1524');}}}}catch(e){}})();
+</script>
 <link rel="canonical" href="https://eacbr.au/code-of-conduct">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,45 +16,86 @@
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --navy:#12284a; --navy-2:#1c3b68; --navy-deep:#0d1f3a;
-  --teal:#0a7487; --teal-hover:#085d6c;
-  --bg:#f6f3ee; --card:#ffffff; --line:#e2dcd1;
+  --heading:#12284a;
+  --btn-bg:#12284a; --btn-ink:#ffffff;
+  --teal:#0a7487; --teal-hover:#085d6c; --teal-soft:#e6f3f5;
+  --bg:#f6f3ee; --card:#ffffff; --header-bg:rgba(255,255,255,.96);
+  --line:#e2dcd1; --line-strong:#cbc3b5;
   --ink:#1e2936; --muted:#4f5b67;
+  --footer-bg:#0d1f3a;
   --serif:"Merriweather",Georgia,serif;
   --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --wrap:1140px; --radius:6px; --radius-sm:4px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --heading:#f1f5f9;
+  --btn-bg:#2ea7bc; --btn-ink:#071522;
+  --teal:#38b6cc; --teal-hover:#5ecae0; --teal-soft:rgba(56,182,204,.14);
+  --bg:#0c1524; --card:#132035; --header-bg:rgba(12,21,36,.92);
+  --line:#22324a; --line-strong:#324766;
+  --ink:#e4eaf2; --muted:#9fb0c5;
+  --footer-bg:#080f1b;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --heading:#f1f5f9;
+    --btn-bg:#2ea7bc; --btn-ink:#071522;
+    --teal:#38b6cc; --teal-hover:#5ecae0; --teal-soft:rgba(56,182,204,.14);
+    --bg:#0c1524; --card:#132035; --header-bg:rgba(12,21,36,.92);
+    --line:#22324a; --line-strong:#324766;
+    --ink:#e4eaf2; --muted:#9fb0c5;
+    --footer-bg:#080f1b;
+  }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-underline-offset:3px}
 a:hover{color:var(--teal-hover)}
-a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-9999px;top:12px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none;z-index:100}
+.skip{position:absolute;left:-9999px;top:12px;background:var(--btn-bg);color:var(--btn-ink);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none;z-index:100}
 .skip:focus{left:12px}
 
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;padding-top:10px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);flex:none}
-.brand:hover{color:var(--navy)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--heading);flex:none}
+.brand:hover{color:var(--heading)}
 .brand-mark{width:40px;height:40px;flex:none;border-radius:4px;display:block}
+:root[data-theme="dark"] .brand-mark{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-mark{box-shadow:0 0 0 1px rgba(255,255,255,.14)}}
 .brand-text{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.12;letter-spacing:-.015em}
-.back-link{font-weight:600;font-size:16px;text-decoration:none;color:var(--navy)}
+.header-actions{display:flex;align-items:center;gap:12px;flex:none}
+.theme-toggle{width:38px;height:38px;padding:0;border-radius:var(--radius-sm);border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.theme-toggle:hover{color:var(--heading);border-color:var(--line-strong);background:var(--teal-soft)}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
+}
+.back-link{font-weight:600;font-size:16px;text-decoration:none;color:var(--heading)}
 .back-link:hover{color:var(--teal)}
 
 main{padding:52px 0 72px}
 .doc{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);padding:44px 48px}
-h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(28px,3.6vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:900;color:var(--heading);font-size:clamp(28px,3.6vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 18px}
 .lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:22px;line-height:1.3;margin:34px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:22px;line-height:1.3;margin:34px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
 h2:first-of-type{margin-top:18px}
-h3{font-family:var(--sans);font-weight:700;color:var(--navy);font-size:18px;margin:20px 0 8px}
+h3{font-family:var(--sans);font-weight:700;color:var(--heading);font-size:18px;margin:20px 0 8px}
 p{margin:0 0 14px}
 ul{margin:0 0 16px;padding-left:22px}
 li{margin:0 0 8px}
 .attribution{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 
-footer{background:var(--navy-deep);color:#cbd5e1;font-size:15px}
+footer{background:var(--footer-bg);color:#cbd5e1;font-size:15px}
+:root[data-theme="dark"] footer{border-top:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{border-top:1px solid var(--line)}}
 footer a{color:#e2e8f0;text-decoration-color:rgba(226,232,240,.4)}
 footer a:hover{color:#fff;text-decoration-color:#fff}
 .ack .wrap{padding-top:22px;padding-bottom:26px;font-size:14px;color:#b6c3d4;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -62,6 +106,9 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
   .doc{padding:28px 22px}
   .brand-text{font-size:16px}
   .brand-mark{width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important}
 }
 </style>
 </head>
@@ -79,7 +126,13 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
       </svg>
       <span class="brand-text">Effective Altruism<br>Canberra</span>
     </a>
-    <a class="back-link" href="/">&larr; Back to eacbr.au</a>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="back-link" href="/">&larr; Back to eacbr.au</a>
+    </div>
   </div>
 </header>
 
@@ -154,5 +207,44 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function currentTheme(){
+    var t = document.documentElement.getAttribute('data-theme');
+    return (t === 'dark' || t === 'light') ? t : (mq.matches ? 'dark' : 'light');
+  }
+  function applyTheme(t, persist){
+    document.documentElement.setAttribute('data-theme', t);
+    if(themeMeta){ themeMeta.setAttribute('content', t === 'dark' ? '#0c1524' : '#12284a'); }
+    if(themeBtn){
+      var isDark = t === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    if(persist){ try{ localStorage.setItem('eacbr-theme', t); }catch(e){} }
+  }
+  applyTheme(currentTheme(), false);
+  if(themeBtn){
+    themeBtn.addEventListener('click', function(){
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+  if(mq.addEventListener){
+    mq.addEventListener('change', function(e){
+      try{ if(localStorage.getItem('eacbr-theme')){ return; } }catch(err){}
+      applyTheme(e.matches ? 'dark' : 'light', false);
+    });
+  }
+  window.addEventListener('storage', function(e){
+    if(e.key === 'eacbr-theme' && (e.newValue === 'dark' || e.newValue === 'light')){
+      applyTheme(e.newValue, false);
+    }
+  });
+})();
+</script>
 </body>
 </html>
