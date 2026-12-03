@@ -21,8 +21,9 @@
   --heading:#12284a;
   --btn-bg:#12284a; --btn-ink:#ffffff;
   --teal:#0a7487; --teal-hover:#085d6c; --teal-soft:#e6f3f5;
+  --focus-on-dark:#67d5e8;
   --bg:#f6f3ee; --card:#ffffff; --header-bg:rgba(255,255,255,.96);
-  --line:#e2dcd1; --line-strong:#cbc3b5;
+  --line:#e2dcd1; --line-strong:#cbc3b5; --field-border:#857e71;
   --ink:#1e2936; --muted:#4f5b67;
   --footer-bg:#0d1f3a;
   --serif:"Merriweather",Georgia,serif;
@@ -35,7 +36,7 @@
   --btn-bg:#2ea7bc; --btn-ink:#071522;
   --teal:#38b6cc; --teal-hover:#5ecae0; --teal-soft:rgba(56,182,204,.14);
   --bg:#0c1524; --card:#132035; --header-bg:rgba(12,21,36,.92);
-  --line:#22324a; --line-strong:#324766;
+  --line:#22324a; --line-strong:#324766; --field-border:#667d9e;
   --ink:#e4eaf2; --muted:#9fb0c5;
   --footer-bg:#080f1b;
 }
@@ -46,19 +47,23 @@
     --btn-bg:#2ea7bc; --btn-ink:#071522;
     --teal:#38b6cc; --teal-hover:#5ecae0; --teal-soft:rgba(56,182,204,.14);
     --bg:#0c1524; --card:#132035; --header-bg:rgba(12,21,36,.92);
-    --line:#22324a; --line-strong:#324766;
+    --line:#22324a; --line-strong:#324766; --field-border:#667d9e;
     --ink:#e4eaf2; --muted:#9fb0c5;
     --footer-bg:#080f1b;
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-underline-offset:3px}
 a:hover{color:var(--teal-hover)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+footer :focus-visible{outline-color:var(--focus-on-dark)}
+main:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px;top:12px;background:var(--btn-bg);color:var(--btn-ink);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none;z-index:100}
-.skip:focus{left:12px}
+.skip:focus{left:12px;box-shadow:0 4px 14px rgba(0,0,0,.24)}
 
 .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px;padding-top:10px;padding-bottom:10px}
@@ -67,10 +72,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
 .brand-mark{width:40px;height:40px;flex:none;border-radius:4px;display:block}
 :root[data-theme="dark"] .brand-mark{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-mark{box-shadow:0 0 0 1px rgba(255,255,255,.14)}}
-.brand-text{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.12;letter-spacing:-.015em}
+.brand-text{font-family:var(--serif);font-weight:900;font-size:1.125rem;line-height:1.12;letter-spacing:-.015em}
 .header-actions{display:flex;align-items:center;gap:12px;flex:none}
-.theme-toggle{width:38px;height:38px;padding:0;border-radius:var(--radius-sm);border:1px solid var(--line);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
-.theme-toggle:hover{color:var(--heading);border-color:var(--line-strong);background:var(--teal-soft)}
+.theme-toggle{width:40px;height:40px;padding:0;border-radius:var(--radius-sm);border:1px solid var(--field-border);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.theme-toggle:hover{color:var(--heading);border-color:var(--teal);background:var(--teal-soft)}
 .theme-toggle .icon-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -78,37 +83,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
   :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
   :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
 }
-.back-link{font-weight:600;font-size:16px;text-decoration:none;color:var(--heading)}
-.back-link:hover{color:var(--teal)}
+.back-link{display:inline-flex;align-items:center;gap:6px;padding:6px 0;font-weight:600;font-size:1rem;text-decoration:none;color:var(--heading)}
+.back-link:hover,.back-link:focus-visible{color:var(--teal);text-decoration:underline}
 
 main{padding:52px 0 72px}
 .doc{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);padding:44px 48px}
-h1{font-family:var(--serif);font-weight:900;color:var(--heading);font-size:clamp(28px,3.6vw,38px);line-height:1.2;letter-spacing:-.015em;margin:0 0 18px}
-.lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-h2{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:22px;line-height:1.3;margin:34px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+h1{font-family:var(--serif);font-weight:900;color:var(--heading);font-size:clamp(1.75rem,3.6vw,2.375rem);line-height:1.2;letter-spacing:-.015em;margin:0 0 18px}
+.lead{font-size:1.1875rem;color:var(--muted);margin:0 0 24px}
+h2{font-family:var(--serif);font-weight:700;color:var(--heading);font-size:1.375rem;line-height:1.3;margin:34px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
 h2:first-of-type{margin-top:18px}
-h3{font-family:var(--sans);font-weight:700;color:var(--heading);font-size:18px;margin:20px 0 8px}
+h3{font-family:var(--sans);font-weight:700;color:var(--heading);font-size:1.125rem;margin:20px 0 8px}
 p{margin:0 0 14px}
 ul{margin:0 0 16px;padding-left:22px}
 li{margin:0 0 8px}
-.attribution{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.attribution{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted)}
 
-footer{background:var(--footer-bg);color:#cbd5e1;font-size:15px}
+footer{background:var(--footer-bg);color:#cbd5e1;font-size:.9375rem}
 :root[data-theme="dark"] footer{border-top:1px solid var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{border-top:1px solid var(--line)}}
-footer a{color:#e2e8f0;text-decoration-color:rgba(226,232,240,.4)}
+footer a{color:#e2e8f0;text-decoration-color:rgba(226,232,240,.58)}
 footer a:hover{color:#fff;text-decoration-color:#fff}
-.ack .wrap{padding-top:22px;padding-bottom:26px;font-size:14px;color:#b6c3d4;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ack .wrap{padding-top:22px;padding-bottom:26px;font-size:.875rem;color:#b6c3d4;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:640px){
   .wrap{padding:0 18px}
   main{padding:32px 0 48px}
   .doc{padding:28px 22px}
-  .brand-text{font-size:16px}
+  .brand-text{font-size:1rem}
   .brand-mark{width:36px;height:36px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms !important}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
 </style>
 </head>
@@ -127,16 +132,16 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
       <span class="brand-text">Effective Altruism<br>Canberra</span>
     </a>
     <div class="header-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
-      <a class="back-link" href="/">&larr; Back to eacbr.au</a>
+      <a class="back-link" href="/"><span aria-hidden="true">&larr;</span> Back to eacbr.au</a>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <div class="wrap">
     <article class="doc">
       <h1>Effective Altruism Canberra Code of Conduct</h1>
@@ -144,7 +149,7 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
 
       <h2>Who this applies to</h2>
       <p>This code exists so people can collaborate well in a respectful, thoughtful, and safe community. It applies to everyone in Effective Altruism Canberra (EA Canberra) spaces — including attendees, speakers, volunteers, and organisers — across dinners, talks, socials, 1-on-1 meetings, and community-managed online spaces such as Slack and email lists.</p>
-      <p>It isn't an exhaustive list of rules. Take it in the spirit it's intended: a guide to make it easier for all of us to do good work together. It draws on <a href="https://www.centreforeffectivealtruism.org/ceas-guiding-principles" target="_blank" rel="noopener">CEA's guiding principles of effective altruism</a>: commitment to others, a scientific mindset, openness, integrity, and collaborative spirit.</p>
+      <p>It isn't an exhaustive list of rules. Take it in the spirit it's intended: a guide to make it easier for all of us to do good work together. It draws on <a href="https://www.centreforeffectivealtruism.org/ceas-guiding-principles" target="_blank" rel="noopener">CEA's guiding principles of effective altruism<span class="sr-only"> (opens in a new tab)</span></a>: commitment to others, a scientific mindset, openness, integrity, and collaborative spirit.</p>
 
       <h2>Expected behaviour</h2>
       <p>Although EA Canberra is not a workplace, it is a community where many people end up working together — even at casual dinners and socials, please treat others with the respect you would offer colleagues.</p>
@@ -180,7 +185,7 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
       <p>If you experience or witness behaviour that goes against this code, please tell us. If you're unsure whether something warrants reporting, err on the side of speaking up.</p>
       <ul>
         <li>Email the EA Canberra organisers at <a href="mailto:effective.altruism.canberra@gmail.com">effective.altruism.canberra@gmail.com</a>, or speak with an organiser at an event.</li>
-        <li>Contact the <a href="https://www.centreforeffectivealtruism.org/community-health/contact-us" target="_blank" rel="noopener">Community Health Team at the Centre for Effective Altruism</a>, including anonymously — an independent option outside EA Canberra if you prefer not to raise a concern locally.</li>
+        <li>Contact the <a href="https://www.centreforeffectivealtruism.org/community-health/contact-us" target="_blank" rel="noopener">Community Health Team at the Centre for Effective Altruism<span class="sr-only"> (opens in a new tab)</span></a>, including anonymously — an independent option outside EA Canberra if you prefer not to raise a concern locally.</li>
       </ul>
       <p>Sharing relevant details — such as what happened, when, and where — helps us respond appropriately. We'll handle reports as promptly, fairly, and confidentially as we can, subject to safety and legal obligations. You won't face any negative consequences from EA Canberra for making a report in good faith.</p>
       <p>Upon receiving a report, an organiser (or an alternate / the CEA Community Health Team if there is a conflict of interest) will assess the concern, follow up with the reporter where appropriate, and — with regard to the reporter's privacy and in consultation with them where possible — may inform the person involved so they can respond.</p>
@@ -194,7 +199,7 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
         <li>Not admit them to future EA Canberra events or community spaces.</li>
       </ul>
 
-      <p class="attribution">Adapted from the EAGxAustralasia Code of Conduct, <a href="https://www.centreforeffectivealtruism.org/ceas-guiding-principles" target="_blank" rel="noopener">CEA's guiding principles</a>, and the Effective Altruism Melbourne Code of Conduct (used with permission).</p>
+      <p class="attribution">Adapted from the EAGxAustralasia Code of Conduct, <a href="https://www.centreforeffectivealtruism.org/ceas-guiding-principles" target="_blank" rel="noopener">CEA's guiding principles<span class="sr-only"> (opens in a new tab)</span></a>, and the Effective Altruism Melbourne Code of Conduct (used with permission).</p>
     </article>
   </div>
 </main>
@@ -222,7 +227,6 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
     if(themeBtn){
       var isDark = t === 'dark';
       themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       themeBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
     if(persist){ try{ localStorage.setItem('eacbr-theme', t); }catch(e){} }
