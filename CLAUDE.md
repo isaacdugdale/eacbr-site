@@ -41,6 +41,7 @@ Files:
    - Preserve the Ngunnawal and Ngambri Acknowledgement of Country in the footer verbatim.
 
 ## Voice, copy & layout decisions (do not regress)
+- Follow `/Users/isaacdugdale/Documents/Claude/Projects/About Me/website-copy-style.md` for all site copy (zero em/en dashes, plain short sentences, Australian English, practical metadata up front, no hype or urgency).
 - **Australian English (`en-AU`)**, plainspoken, calm, and understated.
 - Audience includes **ANU students, public servants, EA Australia staff**, and other Canberrans.
 - **Hero:** Heading is *"For Canberrans who want to do more good"*. Keep it button-free — do **not** re-add redundant "See the next event" / "Get event emails" buttons in the hero (events are right beside it and `Subscribe` is in the sticky header).
@@ -56,6 +57,7 @@ Files:
 - **Accessibility:** Maintain `:focus-visible` outlines, `scroll-margin-top` offsets for the sticky header (`88px` desktop, `124px` mobile), native `<details>` FAQ, and `@media (prefers-reduced-motion: reduce)`.
 
 ## To-do
+- [ ] **Link to EA ANU:** Add a link to the EA ANU website once it is ready.
 - [ ] **Add real people photos (and optional named organiser strip):** Add 1–2 genuine photos from EA Canberra dinners/events to lower first-event anxiety and make the page warmer.
 - [ ] **Code of Conduct follow-up:** Optionally add an anonymous reporting form or named local welfare contact to `code-of-conduct.html` if EA Canberra sets those up later.
 - [ ] **Optional PR previews:** Connect `github.com/isaacdugdale/eacbr-site` to Cloudflare Pages or Netlify (free, zero build command) for automatic live preview URLs on Pull Requests while keeping `eacbr.au` on GitHub Pages.
