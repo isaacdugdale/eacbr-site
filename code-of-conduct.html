@@ -27,6 +27,7 @@
 <meta name="twitter:image" content="https://eacbr.au/og-image.jpg">
 <meta name="twitter:image:alt" content="Effective Altruism Canberra — For Canberrans who want to do more good">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -45,6 +46,7 @@
   --serif:"Merriweather",Georgia,serif;
   --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --wrap:1140px; --radius:6px; --radius-sm:4px;
+  --shadow-header:0 4px 16px rgba(18,40,74,.07);
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -55,6 +57,7 @@
   --line:#22324a; --line-strong:#324766; --field-border:#667d9e;
   --ink:#e4eaf2; --muted:#9fb0c5;
   --footer-bg:#080f1b;
+  --shadow-header:0 4px 20px rgba(0,0,0,.4);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -66,6 +69,7 @@
     --line:#22324a; --line-strong:#324766; --field-border:#667d9e;
     --ink:#e4eaf2; --muted:#9fb0c5;
     --footer-bg:#080f1b;
+    --shadow-header:0 4px 20px rgba(0,0,0,.4);
   }
 }
 *{box-sizing:border-box}
@@ -81,7 +85,8 @@ main:focus{outline:none}
 .skip{position:absolute;left:-9999px;top:12px;background:var(--btn-bg);color:var(--btn-ink);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none;z-index:100}
 .skip:focus{left:12px;box-shadow:0 4px 14px rgba(0,0,0,.24)}
 
-.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--teal);border-bottom:1px solid var(--line);transition:box-shadow .18s ease}
+.site-header.scrolled{box-shadow:var(--shadow-header)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;min-height:74px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--heading);flex:none}
 .brand:hover{color:var(--heading)}
@@ -143,7 +148,7 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
   }
   body{background:#fff;color:#111;font-size:10.5pt;line-height:1.5}
   .skip,.header-actions{display:none !important}
-  .site-header{position:static;background:#fff;border-top:0;border-bottom:1px solid #ccc}
+  .site-header{position:static;background:#fff;border-top:0;border-bottom:1px solid #ccc;box-shadow:none}
   .site-header .wrap{min-height:0;padding:8pt 0}
   main{padding:16pt 0}
   .doc{max-width:none;border:0;padding:0}
@@ -255,6 +260,17 @@ footer a:hover{color:#fff;text-decoration-color:#fff}
 </footer>
 <script>
 (function(){
+  var header = document.querySelector('.site-header');
+  var ticking = false;
+  function updateHeader(){
+    ticking = false;
+    if(header){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(updateHeader); }
+  }, {passive: true});
+  updateHeader();
+
   var themeBtn = document.getElementById('theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var mq = window.matchMedia('(prefers-color-scheme: dark)');

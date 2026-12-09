@@ -7,7 +7,8 @@ Files:
 - `index.html` — Main single-page site (HTML, CSS, and JS in one self-contained file, including light/dark mode).
 - `code-of-conduct.html` — Code of Conduct page (adapted from EAGxAustralasia, CEA's guiding principles, and EA Melbourne with permission), linked from the footer.
 - `404.html` — Branded fallback page for mistyped URLs.
-- `favicon.svg` — Site icon (kept in sync with the inline `.brand-mark` SVG in `index.html`, `code-of-conduct.html`, and `404.html`).
+- `favicon.svg` — Site icon (kept in sync with `apple-touch-icon.png` and the inline `.brand-mark` SVG in `index.html`, `code-of-conduct.html`, and `404.html`).
+- `apple-touch-icon.png` — 180×180 PNG touch icon and JSON-LD `Organization.logo` (kept in sync with `favicon.svg`).
 - `og-image.jpg` — 1200×630 social preview card for Open Graph / Twitter Cards.
 - `robots.txt` / `sitemap.xml` — Search engine discovery files.
 - `_config.yml` — Excludes `CLAUDE.md`, `AGENTS.md`, `.DS_Store`, and `.gitignore` from GitHub Pages publishing.
@@ -24,7 +25,7 @@ Files:
 
 ## Core constraints
 - **Zero-build static HTML:** Keep pages self-contained with no build tools, bundlers, or external JS frameworks. Organisers should still be able to read or tweak `index.html` directly if needed.
-- **Keep `favicon.svg` and `.brand-mark` in sync** across `index.html` and `code-of-conduct.html` if the logo mark changes.
+- **Keep `favicon.svg`, `apple-touch-icon.png`, and `.brand-mark` in sync** across `index.html`, `code-of-conduct.html`, and `404.html` if the logo mark changes.
 
 ## Integrations — do not break
 1. **Luma calendar embed:**
@@ -40,7 +41,7 @@ Files:
    - Contact email: `effective.altruism.canberra@gmail.com` (forwards to Isaac's work inbox — used for 1-on-1 coffee requests, "Email for Slack", visitor inquiries, and Code of Conduct reports).
    - Preserve the Ngunnawal and Ngambri Acknowledgement of Country in the footer verbatim.
 4. **Analytics & UTM tracking:**
-   - **Cloudflare Web Analytics:** Verbatim `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "980c959dd97a4c058dc6119b0e35e2df"}'>` right before `</body>` in `index.html` and `code-of-conduct.html`. Cookieless, no banner needed.
+   - **Cloudflare Web Analytics:** Verbatim `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "980c959dd97a4c058dc6119b0e35e2df"}'>` right before `</body>` in `index.html`, `code-of-conduct.html`, and `404.html`. Cookieless, no banner needed.
    - **Outbound UTMs:** Links from `eacbr.au` to `effectivealtruism.org.au` and `luma.com/eacbr` use `utm_source=eacbr&utm_medium=referral&utm_campaign=eacbr_site&utm_content=<placement>` (keep `data-print-url` clean for printouts; do not tag the Luma embed iframe, privacy policy, or JSON-LD `sameAs`).
    - **Inbound UTMs:** `index.html` captures `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` in `sessionStorage` (`eacbr-utm`) and forwards any present values to `CONFIG.coffeeWebhook` on coffee signups.
 
