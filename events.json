@@ -1,0 +1,60 @@
+{
+  "eacbr": [
+    {
+      "id": "evt-8X0UHC5w4MTZ1KS",
+      "title": "Effective Altruism CBR - Dinner",
+      "startAt": "2027-02-03T06:30:00.000Z",
+      "endAt": "2027-02-03T09:00:00.000Z",
+      "timezone": "Australia/Sydney",
+      "location": "Wild Panda, Canberra",
+      "url": "https://luma.com/6prfuw9z",
+      "platform": "luma"
+    }
+  ],
+  "community": [
+    {
+      "id": "calev-auTAVfNu5eYPMlI",
+      "title": "January ‘27 meetup - AI Safety Canberra",
+      "startAt": "2027-01-07T05:30:00.000Z",
+      "endAt": null,
+      "timezone": "Australia/Sydney",
+      "location": "Smith's Alternative, Canberra",
+      "url": "https://www.facebook.com/share/1FBmopKTmN/",
+      "platform": "external",
+      "source": "AI Safety Canberra"
+    },
+    {
+      "id": "evt-e554WcALInbd3jZ",
+      "title": "PauseAI Canberra - Flyering outside the screening of Artificial",
+      "startAt": "2027-01-08T06:40:00.000Z",
+      "endAt": "2027-01-08T07:25:00.000Z",
+      "timezone": "Australia/Sydney",
+      "location": "Canberra Centre",
+      "url": "https://luma.com/sp2xv0ft",
+      "platform": "luma",
+      "source": "PauseAI Australia"
+    },
+    {
+      "id": "evt-WDA6t60FDVsOmMy",
+      "title": "Canberra AI protest - register your interest",
+      "startAt": "2027-03-09T01:00:00.000Z",
+      "endAt": "2027-03-09T01:45:00.000Z",
+      "timezone": "Australia/Sydney",
+      "location": "Parliament Drive, Capital Hill",
+      "url": "https://luma.com/tymflmgd",
+      "platform": "luma",
+      "source": "PauseAI Australia"
+    },
+    {
+      "id": "evt-t6ZoZee58t3NslO",
+      "title": "Canberra: Marathon Festival 5K",
+      "startAt": "2027-04-09T22:00:00.000Z",
+      "endAt": "2027-04-09T23:30:00.000Z",
+      "timezone": "Australia/Sydney",
+      "location": "King George Terrace, Parkes",
+      "url": "https://luma.com/t4p04c8e",
+      "platform": "luma",
+      "source": "PauseAI Australia"
+    }
+  ]
+}

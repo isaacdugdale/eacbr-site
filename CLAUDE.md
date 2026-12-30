@@ -11,7 +11,8 @@ Files:
 - `apple-touch-icon.png` — 180×180 PNG touch icon and JSON-LD `Organization.logo` (kept in sync with `favicon.svg`).
 - `og-image.jpg` — 1200×630 social preview card for Open Graph / Twitter Cards.
 - `robots.txt` / `sitemap.xml` — Search engine discovery files.
-- `_config.yml` — Excludes `CLAUDE.md`, `AGENTS.md`, `.DS_Store`, and `.gitignore` from GitHub Pages publishing.
+- `events.json` — Upcoming events synced automatically from EA Canberra (`luma.com/eacbr`) and PauseAI Australia (`luma.com/pauseaiaustralia`, Canberra tag) via `.github/workflows/sync-events.yml` and `scripts/sync-events.mjs`.
+- `_config.yml` — Excludes `CLAUDE.md`, `AGENTS.md`, `.DS_Store`, `.gitignore`, and `scripts` from GitHub Pages publishing.
 - `CNAME` — Custom domain (`eacbr.au`). Do not edit or delete.
 - `.gitignore` — Ignores `.DS_Store`.
 - `CLAUDE.md` / `AGENTS.md` — Shared project rules, processes, and to-dos for both Claude and Gemini/Antigravity.
@@ -28,10 +29,11 @@ Files:
 - **Keep `favicon.svg`, `apple-touch-icon.png`, and `.brand-mark` in sync** across `index.html`, `code-of-conduct.html`, and `404.html` if the logo mark changes.
 
 ## Integrations — do not break
-1. **Luma calendar embed:**
-   - Embed URL: `https://luma.com/embed/calendar/cal-GEkdsaXIyrTg3vf/events`
+1. **Luma events feed (`events.json` + fallback embed):**
+   - Primary feed: `index.html` renders `events.json` directly into `#events-mount` (EA Canberra events first, then a delineated "Also in Canberra" box for Canberra-tagged events from PauseAI Australia's Luma calendar `cal-gnpo62PdSdau7KQ` / `https://luma.com/pauseaiaustralia`, with ACT/Canberra address filtering to ignore accidental city mistags).
+   - Sync job: `.github/workflows/sync-events.yml` runs `node scripts/sync-events.mjs` every 6 hours (plus manual `workflow_dispatch`) and commits `events.json` only when events change.
+   - Fallback embed: If `events.json` fails to load or JS is disabled, `index.html` falls back to the Luma iframe (`https://luma.com/embed/calendar/cal-GEkdsaXIyrTg3vf/events`).
    - Calendar link: `https://luma.com/eacbr`
-   - Keep the iframe eager-loaded (do not add `loading="lazy"`, as it sits above the fold).
 2. **Dual-list newsletter signup (`#sub-form`):**
    - A single submission signs visitors up to two lists:
      - **EA Canberra (Kit):** `POST https://app.kit.com/forms/10267214/subscriptions` with `FormData` fields `email_address`, `fields[first_name]`, `fields[last_name]`.
